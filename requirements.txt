@@ -1,0 +1,10 @@
+langchain
+langgraph
+langchain-google-genai
+httpx
+pydantic
+python-dotenv
+langsmith
+fastapi
+uvicorn
+pyjwt[crypto]

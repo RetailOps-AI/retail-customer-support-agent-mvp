@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetailStore</title>
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+            RetailStore
+        </a>
+        <button id="logoutButton"
+                class="btn btn-outline-light btn-sm"
+                hidden>
+            Logout
+        </button>
+    </div>
+</nav>
+<!-- Authentication section -->
+<main class="container py-5">
+    <section id="authSection">
+        <div class="row align-items-center g-5">
+            <!-- Welcome section -->
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">
+                    Shopping made simple.
+                </h1>
+                <p class="lead text-secondary mt-3">
+                    Explore products, track your orders
+                    and get personalized customer support.
+                </p>
+            </div>
+            <!-- Authentication forms -->
+            <div class="col-lg-6">
+                <div class="card auth-card">
+                    <div class="card-body p-4 p-md-5">
+                        <!-- Login / Register tabs -->
+                        <div class="btn-group w-100 mb-4">
+                            <button id="showLogin"
+                                    class="btn btn-dark">
+                                Sign in
+                            </button>
+                            <button id="showRegister"
+                                    class="btn btn-outline-dark">
+                                Register
+                            </button>
+                        </div>
+                        <!-- Login form -->
+                        <form id="loginForm">
+                            <h3 class="mb-4">
+                                Welcome back
+                            </h3>
+                            <div class="mb-3">
+                                <label for="loginUsername"
+                                       class="form-label">
+                                    Username
+                                </label>
+                                <input type="text"
+                                       id="loginUsername"
+                                       name="username"
+                                       class="form-control"
+                                       autocomplete="username"
+                                       required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="loginPassword"
+                                       class="form-label">
+                                    Password
+                                </label>
+                                <input type="password"
+                                       id="loginPassword"
+                                       name="password"
+                                       class="form-control"
+                                       autocomplete="current-password"
+                                       required>
+                            </div>
+                            <button type="submit"
+                                    class="btn btn-dark w-100">
+                                Sign in
+                            </button>
+                        </form>
+
+                        <!-- Registration form -->
+
+                        <form id="registerForm" hidden>
+                            <h3 class="mb-4">
+                                Create an account
+                            </h3>
+                            <div class="mb-3">
+                                <label for="registerName"
+                                       class="form-label">
+                                    Full name
+                                </label>
+                                <input type="text"
+                                       id="registerName"
+                                       name="name"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="registerEmail"
+                                       class="form-label">
+                                    Email
+                                </label>
+                                <input type="email"
+                                       id="registerEmail"
+                                       name="email"
+                                       class="form-control"
+                                       required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerUsername"
+                                       class="form-label">
+                                    Username
+                                </label>
+                                <input type="text"
+                                       id="registerUsername"
+                                       name="username"
+                                       class="form-control"
+                                       minlength="3"
+                                       maxlength="100"
+                                       autocomplete="username"
+                                       required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="registerPassword"
+                                       class="form-label">
+                                    Password
+                                </label>
+                                <input type="password"
+                                       id="registerPassword"
+                                       name="password"
+                                       class="form-control"
+                                       minlength="12"
+                                       maxlength="72"
+                                       autocomplete="new-password"
+                                       required>
+                            </div>
+                            <button type="submit"
+                                    class="btn btn-dark w-100">
+                                Create account
+                            </button>
+                        </form>
+                        <!-- Success / Error message -->
+                        <div id="message"
+                             class="alert mt-3"
+                             role="status"
+                             hidden>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Display after successful login -->
+    <section id="customerSection" hidden>
+        <h2 id="welcomeMessage" class="fw-bold mb-2"></h2>
+            <p class="text-secondary mb-5">Explore our product collection.</p>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold mb-0">Our Products</h3>
+                <button id="refreshProducts"
+                        class="btn btn-outline-dark btn-sm">
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Loading / Error message -->
+            <p id="productStatus" class="text-secondary" role="status"></p>
+
+            <!-- Dynamic product cards -->
+            <div id="productSection" class="row g-4"></div>
+
+            <!-- Chatbot -->
+            <div id="chatbotContainer">
+                <!-- Floating chat button -->
+                <button
+                    id="chatToggle"
+                    type="button"
+                    class="chat-toggle"
+                    aria-controls="chatWindow"
+                    aria-expanded="false">Chat with AI</button>
+                <!-- Chat window -->
+                <section id="chatWindow"
+                        class="chat-window"
+                        aria-label="Customer support chat"
+                        hidden>
+                    <!-- Header -->
+                    <div class="chat-header">
+                        <div>
+                            <h6>RetailOps AI Assistant</h6>
+                            <small>Customer Support</small>
+                        </div>
+                        <button
+                            id="closeChat"
+                            type="button"
+                            class="chat-close"
+                            aria-label="Close chat">
+
+                            &times;
+
+                        </button>
+                    </div>
+                    <!-- Conversation -->
+                    <div id="chatMessages"
+                        class="chat-messages"
+                        role="log"
+                        aria-live="polite">
+                    </div>
+                    <!-- Suggested questions -->
+                    <div id="chatSuggestions" class="chat-suggestions">
+                        <button type="button" class="suggestion-btn">Where is my latest order?</button>
+                        <button type="button" class="suggestion-btn">Show my recent orders</button>
+                        <button type="button" class="suggestion-btn">When will my order arrive?</button>
+                    </div>
+                    <!-- Message input -->
+                    <form id="chatForm" class="chat-input-area">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            class="form-control"
+                            placeholder="Ask about your orders..."
+                            aria-label="Your message"
+                            maxlength="1000"
+                            autocomplete="off"
+                            required>
+                        <button
+                            type="submit"
+                            id="sendMessage"
+                            class="btn btn-primary">Send</button>
+                    </form>
+                </section>
+            </div>
+    </section>
+</main>
+<footer class="text-center text-secondary py-4">
+    <small>RetailStore</small>
+</footer>
+
+<script type="module" src="/static/js/auth.js"></script>
+<script type="module" src="/static/js/products.js"></script>
+<script type="module" src="/static/js/chatbot.js"></script>
+
+</body>
+
+</html>
